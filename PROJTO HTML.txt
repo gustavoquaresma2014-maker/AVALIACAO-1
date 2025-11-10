@@ -1,0 +1,76 @@
+PROJETO HTML 
+
+from fpdf import FPDF
+
+# Criação do objeto PDF
+pdf = FPDF()
+
+# Adiciona uma página
+pdf.add_page()
+
+# Configuração da fonte
+pdf.set_font("Arial", size=12)
+
+# Título do documento
+pdf.cell(200, 10, txt="Algoritmo em Java - Sistema Escolar", ln=True, align='C')
+
+# Espaço após o título
+pdf.ln(10)
+
+# Código em Java
+codigo_java = """
+import java.util.Scanner;
+
+public class SistemaEscolar {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        // Criação de um array para armazenar as 8 notas
+        double[] notas = new double[8];
+        
+        // Solicitação das 8 notas ao aluno
+        System.out.println("Digite as 8 notas anuais do aluno:");
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Nota " + (i+1) + ": ");
+            notas[i] = sc.nextDouble();
+        }
+        
+        // Cálculo das médias bimestrais
+        double media1 = (notas[0] + notas[1]) / 2;  // Média do 1º Bimestre
+        double media2 = (notas[2] + notas[3]) / 2;  // Média do 2º Bimestre
+        double media3 = (notas[4] + notas[5]) / 2;  // Média do 3º Bimestre
+        double media4 = (notas[6] + notas[7]) / 2;  // Média do 4º Bimestre
+        
+        // Cálculo das médias semestrais
+        double mediaSemestral1 = (media1 + media2) / 2;  // Média do 1º Semestre
+        double mediaSemestral2 = (media3 + media4) / 2;  // Média do 2º Semestre
+        
+        // Cálculo da média final
+        double mediaFinal = (mediaSemestral1 + mediaSemestral2) / 2;
+        
+        // Exibição dos resultados
+        System.out.println("\\nResultados:");
+        System.out.println("1º Bimestre: " + media1);
+        System.out.println("2º Bimestre: " + media2);
+        System.out.println("1º Semestre: " + mediaSemestral1);
+        System.out.println("------------------------------");
+        System.out.println("3º Bimestre: " + media3);
+        System.out.println("4º Bimestre: " + media4);
+        System.out.println("2º Semestre: " + mediaSemestral2);
+        System.out.println("------------------------------");
+        System.out.println("Média Final: " + mediaFinal);
+        
+        // Fechar o scanner
+        sc.close();
+    }
+}
+"""
+
+# Adiciona o código ao PDF
+pdf.multi_cell(0, 10, codigo_java)
+
+# Salva o PDF
+output_path = "SistemaEscolar_Algoritmo_Java.pdf"
+pdf.output(output_path)
+
+print("PDF gerado com sucesso: SistemaEscolar_Algoritmo_Java.pdf")
